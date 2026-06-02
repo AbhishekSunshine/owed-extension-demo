@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indigo Airlines — Customer Support · Owed Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Airline header bar (branding updated per scenario by JS) -->
+  <header class="airline-header">
+    <img class="airline-logo-mark" src="assets/indigo-logo.svg" alt="" />
+    <div>
+      <div class="airline-header-name">Indigo Airlines</div>
+      <div class="airline-header-subtitle">Customer Support</div>
+    </div>
+    <nav class="header-right">
+      <button class="header-nav-link" disabled>My Account</button>
+      <button class="header-nav-link" disabled>Track Order</button>
+      <button class="header-nav-link" disabled>Help</button>
+    </nav>
+  </header>
+
+  <!-- Scenario selector -->
+  <div class="scenario-tabs" id="scenario-tabs">
+    <span class="scenario-tabs-label">Demo scenarios:</span>
+    <button class="scenario-tab active" data-scenario="flight-refund"
+            onclick="selectScenario('flight-refund')">✈ Flight Refund</button>
+    <button class="scenario-tab" data-scenario="duplicate-charge"
+            onclick="selectScenario('duplicate-charge')">💳 Duplicate Charge</button>
+    <button class="scenario-tab" data-scenario="subscription-trap"
+            onclick="selectScenario('subscription-trap')">🔁 Subscription Trap</button>
+  </div>
+
+  <div class="page-body">
+    <div class="main-layout">
+
+      <!-- Chat window -->
+      <div class="chat-container" id="chat-container">
+        <div class="chat-topbar">
+          <div class="chat-agent-avatar">IA</div>
+          <div>
+            <div class="chat-agent-name">Indigo Virtual Assistant</div>
+            <div class="chat-agent-status">Online</div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages"></div>
+
+        <div class="chat-input-bar">
+          <input class="chat-input-field" type="text"
+                 placeholder="Type your message…" disabled />
+          <button class="chat-send-btn" disabled aria-label="Send">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Owed overlay panel (slides in from right) -->
+      <div id="owed-overlay">
+        <div class="overlay-header">
+          <div class="owed-wordmark">owed</div>
+          <div class="overlay-tagline">Your money's advocate</div>
+        </div>
+        <div class="overlay-body" id="overlay-body"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating demo controls -->
+  <div class="demo-controls">
+    <button class="btn-start" id="btn-start" onclick="startDemo()">▶&nbsp; Start Demo</button>
+    <button class="btn-reset" id="btn-reset" onclick="resetDemo()">↺&nbsp; Reset</button>
+  </div>
+
+  <!-- Watermark -->
+  <div class="demo-badge">Demo — Owed Extension Simulation</div>
+
+  <!-- Scenario data (must load before scenario.js) -->
+  <script src="scenarios/flight-refund.js"></script>
+  <script src="scenarios/duplicate-charge.js"></script>
+  <script src="scenarios/subscription-trap.js"></script>
+
+  <!-- Core modules -->
+  <script src="scripts/merchant-chat.js"></script>
+  <script src="scripts/owed-overlay.js"></script>
+  <script src="scripts/scenario.js"></script>
+  <script src="scripts/llm-bridge.js"></script>
+
+</body>
+</html>
